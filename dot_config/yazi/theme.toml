@@ -151,9 +151,8 @@ rules = [
   { url = "*", is = "orphan", bg = "#ff757f" },
   { url = "*", is = "exec", fg = "#c3e88d" },
 
-  # Fallback
-  { url = "*", fg = "#c8d3f5" },
-  { url = "*/", fg = "#82aaff" },
+  { url = "*", is = "dummy", fg = "#c8d3f5" },
+  { url = "*/", is = "dummy", fg = "#82aaff" },
   # Fallback
   { url = "*", fg = "#c8d3f5" },
   { url = "*/", fg = "#82aaff" },
@@ -186,3 +185,4 @@ prepend_conds = [
   { if = "hidden & dir", text = "󱙝" },        # Hidden directories
   { if = "dir", text = "", fg = "#82aaff" }, # Directories
 ]
+conds = [{ if = "!dir", text = "", fg = "#c8d3f5" }]
