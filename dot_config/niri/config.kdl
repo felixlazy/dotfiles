@@ -52,9 +52,10 @@ gestures {
 // ────────────── Startup Applications ──────────────
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
 
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "XDG_SESSION_TYPE" "NIRI_SOCKET" "XAUTHORITY"
 spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
 spawn-at-startup "/usr/bin/fcitx5"
-spawn-at-startup "dms" "run"
+spawn-sh-at-startup "LANG=zh_CN.UTF-8 dms run"  
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 // spawn-at-startup "wl-clip-persist" "--clipboard" "regular"
 spawn-at-startup "udiskie"
@@ -192,6 +193,9 @@ environment {
   QT_MEDIA_BACKEND "ffmpeg"
   QT_FFMPEG_DECODING_HW_DEVICE_TYPES "vaapi"
   QT_FFMPEG_ENCODING_HW_DEVICE_TYPES "vaapi"
+  http_proxy "http://127.0.0.1:7890"
+  https_proxy "http://127.0.0.1:7890"
+  ALL_PROXY "socks5://127.0.0.1:7890"
 }
 
 hotkey-overlay {
@@ -204,6 +208,15 @@ prefer-no-csd
 // 设置截图保存的路径，null将会禁止保存到磁盘
 screenshot-path "~/Pictures/%Y-%m-%d %H-%M-%S.png"
 
+workspace "zephyr" {}
+window-rule {
+    match app-id="zephyr.terminal"
+    open-maximized true
+    open-on-workspace "zephyr"
+    background-effect {
+           blur true
+       }
+}
 binds {
     MOD+SHIFT+ESCAPE                    { show-hotkey-overlay; }
 
@@ -211,6 +224,7 @@ binds {
     MOD+RETURN                          hotkey-overlay-title="Open Terminal: ghostty" { spawn-sh "ghostty"; }
     MOD+SHIFT+L                         hotkey-overlay-title="Lock Screen: swaylock" { spawn-sh "swaylock"; }
     MOD+CTRL+V                          { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+Z                               { spawn "~/.config/niri/scripts/zephyr"; } // Opens zephyr workspace with terminal
     MOD+N                               { spawn "dms" "ipc" "call" "notifications" "toggle"; }
     MOD+Space                           { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     MOD+X                               { spawn "dms" "ipc" "call" "powermenu" "toggle"; }

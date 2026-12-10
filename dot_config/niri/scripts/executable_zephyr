@@ -1,0 +1,25 @@
+#!/usr/bin/env fish
+
+set -l class "zephyr.terminal"
+
+# 如果是开机触发或需要等待 IPC 就绪
+# sleep 1
+
+# 切换或动态创建工作区 "zephyr"
+niri msg action focus-workspace zephyr
+sleep 0.1
+
+# 获取 "zephyr" 工作区信息和终端窗口
+set -l ws_info (niri msg --json workspaces | jq -r '.[] | select(.name=="zephyr") | "\(.id)\n\(.is_focused)"')
+set -l zephyr_id $ws_info[1]
+set -l zephyr_is_focused $ws_info[2]
+
+set -l t_id ""
+if test -n "$zephyr_id"
+    set t_id (niri msg --json windows | jq -r --arg class "$class" --argjson zephyr_id "$zephyr_id" '.[] | select(.app_id==$class and .workspace_id==$zephyr_id) | .id' 2>/dev/null)
+end
+
+# 如果 "zephyr" 工作区已聚焦且终端不存在，则启动 Ghostty 并激活虚拟环境
+test "$zephyr_is_focused" = true
+and test -z "$t_id"
+and niri msg action spawn -- ghostty --class="$class" --working-directory="/home/felix/PARA/project/zephyr/workspace" -e fish -C "if test -f \$ZEPHYR_BASE/../.venv/bin/activate.fish; source \$ZEPHYR_BASE/../.venv/bin/activate.fish; else if test -f .venv/bin/activate.fish; source .venv/bin/activate.fish; end"
