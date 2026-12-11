@@ -10,6 +10,8 @@ opt.modelines = 0
 vim.o.exrc = true
 vim.o.secure = true
 vim.opt.fileencodings = "ucs-bom,utf-8,gb2312,gbk,gb18030,cp936,latin1"
+vim.opt.title = true
+vim.opt.titlestring = "nvim: %{fnamemodify(getcwd(), ':t')} (%t)"
 if vim.fn.has("win32") == 1 then
   local powershell_options = {
     shell = vim.fn.executable("pwsh") == 1 and "pwsh" or "powershell",
@@ -26,3 +28,4 @@ if vim.fn.has("win32") == 1 then
 end
 
 require("utils.neovide")
+require("utils.multicursor")

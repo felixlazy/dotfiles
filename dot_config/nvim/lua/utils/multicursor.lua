@@ -1,0 +1,6 @@
+vim.keymap.set("n", "]m", "]C", { remap = false, desc = "Next Multicursor" })
+vim.keymap.set("n", "[m", "[C", { remap = false, desc = "Prev Multicursor" })
+vim.keymap.set("n", "<leader>mc", function()
+  local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear all multicursors" })
