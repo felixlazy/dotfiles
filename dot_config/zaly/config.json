@@ -1,0 +1,38 @@
+{
+  "ui": {
+    "theme": "tokyonight-moon",
+    "mode": "fullscreen",
+    "transparent": true
+  },
+  "plugins": ["https://github.com/obra/superpowers"],
+  "resources": {
+    ".": {
+      "include": ["commands/test.md"]
+    },
+    "https://github.com/obra/superpowers": {
+      "enabled": true
+    }
+  },
+  "keymap": {},
+  "permissions": {
+    "preset": "yolo"
+  },
+  "commands": {
+    "actionPrefix": "cmd:"
+  },
+  "compaction": {},
+  "tools": [
+    "bash",
+    "edit",
+    "fetch",
+    "find",
+    "grep",
+    "read",
+    "search",
+    "task_list",
+    "task_poll",
+    "task_stop",
+    "write"
+  ],
+  "masking": {}
+}
